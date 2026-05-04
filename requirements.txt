@@ -1,0 +1,12 @@
+langgraph
+langchain
+langchain-openai
+langchain-anthropic
+langchain-community
+langsmith
+tavily-python
+pydantic
+python-dotenv
+streamlit
+rich
+typing_extensions

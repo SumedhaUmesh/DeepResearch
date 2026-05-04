@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-research-agent"
+version = "0.1.0"
+description = "LangGraph multi-agent deep research with Tavily and Streamlit/CLI entrypoints"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph",
+  "langchain",
+  "langchain-openai",
+  "langchain-anthropic",
+  "langchain-community",
+  "langsmith",
+  "tavily-python",
+  "pydantic",
+  "python-dotenv",
+  "streamlit",
+  "rich",
+  "typing_extensions",
+]
+
+[project.optional-dependencies]
+dev = ["jupyter", "ipykernel", "nest-asyncio"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
