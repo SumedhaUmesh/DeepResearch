@@ -12,12 +12,12 @@ from pathlib import Path
 from datetime import datetime
 from typing_extensions import Annotated, List, Literal
 
-from langchain.chat_models import init_chat_model 
 from langchain_core.messages import HumanMessage
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import tool, InjectedToolArg
 from tavily import TavilyClient
 
+from deep_research_agent.llm_factory import init_project_llm
 from deep_research_agent.state_research import Summary
 from deep_research_agent.prompts import summarize_webpage_prompt
 
@@ -41,10 +41,7 @@ def get_current_dir() -> Path:
 
 # ===== CONFIGURATION =====
 
-summarization_model = init_chat_model(
-    model="openai:gpt-4.1-mini",
-    api_key=os.getenv("OPENAI_API_KEY"),
-)
+summarization_model = init_project_llm(role="mini")
 tavily_client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
 # ===== SEARCH FUNCTIONS =====

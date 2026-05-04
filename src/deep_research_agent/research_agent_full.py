@@ -12,8 +12,6 @@ The system orchestrates the complete research workflow from initial user
 input through final report delivery.
 """
 
-import os
-
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.graph import StateGraph, START, END
 
@@ -24,12 +22,9 @@ from deep_research_agent.multi_agent_supervisor import supervisor_agent
 
 # ===== Config =====
 
-from langchain.chat_models import init_chat_model
-writer_model = init_chat_model(
-    model="openai:gpt-4.1",
-    api_key=os.getenv("OPENAI_API_KEY"),
-    max_tokens=32000,
-) # model="anthropic:claude-sonnet-4-20250514", max_tokens=64000
+from deep_research_agent.llm_factory import init_project_llm
+
+writer_model = init_project_llm(role="full", max_tokens=32000)
 
 # ===== FINAL REPORT GENERATION =====
 

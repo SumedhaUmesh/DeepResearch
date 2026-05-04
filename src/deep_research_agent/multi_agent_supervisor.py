@@ -11,11 +11,8 @@ maintaining isolated context windows for each research topic.
 """
 
 import asyncio
-import os
 
 from typing_extensions import Literal
-
-from langchain.chat_models import init_chat_model
 from langchain_core.messages import (
     HumanMessage, 
     BaseMessage, 
@@ -26,6 +23,7 @@ from langchain_core.messages import (
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Command
 
+from deep_research_agent.llm_factory import init_project_llm
 from deep_research_agent.prompts import lead_researcher_prompt
 from deep_research_agent.research_agent import researcher_agent
 from deep_research_agent.state_multi_agent_supervisor import (
@@ -69,10 +67,7 @@ except ImportError:
 # ===== CONFIGURATION =====
 
 supervisor_tools = [ConductResearch, ResearchComplete, think_tool]
-supervisor_model = init_chat_model(
-    model="openai:gpt-4.1-mini",
-    api_key=os.getenv("OPENAI_API_KEY"),
-)
+supervisor_model = init_project_llm(role="mini")
 supervisor_model_with_tools = supervisor_model.bind_tools(supervisor_tools)
 
 # System constants

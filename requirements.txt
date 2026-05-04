@@ -1,6 +1,7 @@
 langgraph
 langchain
 langchain-openai
+langchain-openrouter
 langchain-anthropic
 langchain-community
 langsmith

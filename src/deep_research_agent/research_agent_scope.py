@@ -9,16 +9,15 @@ The workflow uses structured output to make deterministic decisions about
 whether sufficient context exists to proceed with research.
 """
 
-import os
 from datetime import datetime
 from typing_extensions import Literal
 
-from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage, AIMessage, get_buffer_string
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Command
 
 from deep_research_agent.prompts import clarify_with_user_instructions, transform_messages_into_research_topic_prompt
+from deep_research_agent.llm_factory import init_project_llm
 from deep_research_agent.state_scope import AgentState, ClarifyWithUser, ResearchQuestion, AgentInputState
 
 # ===== UTILITY FUNCTIONS =====
@@ -28,12 +27,8 @@ def get_today_str() -> str:
 
 # ===== CONFIGURATION =====
 
-# Initialize model
-model = init_chat_model(
-    model="openai:gpt-4.1",
-    api_key=os.getenv("OPENAI_API_KEY"),
-    temperature=0.0,
-)
+# Initialize model (OpenAI or OpenRouter — see llm_factory / README)
+model = init_project_llm(role="full", temperature=0.0)
 
 # ===== WORKFLOW NODES =====
 
