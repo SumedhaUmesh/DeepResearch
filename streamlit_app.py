@@ -5,13 +5,12 @@ Streamlit frontend for Deep Research Agent (package layout).
 from __future__ import annotations
 
 import asyncio
+import os
 import sys
 import time
 from pathlib import Path
 
 import streamlit as st
-from langchain_core.messages import AIMessage, HumanMessage
-from langgraph.checkpoint.memory import InMemorySaver
 
 _ROOT = Path(__file__).resolve().parent
 _SRC = _ROOT / "src"
@@ -25,13 +24,47 @@ try:
 except ImportError:
     pass
 
+st.set_page_config(
+    page_title="Deep Research Agent",
+    page_icon="🔍",
+    layout="wide",
+)
+
 try:
     import keys  # noqa: F401
 except ImportError:
-    st.warning(
-        "keys.py not found. Set OPENAI_API_KEY and TAVILY_API_KEY in the environment "
-        "or use a .env file (see keys.env.example)."
+    pass
+
+
+def _missing_env_vars() -> list[str]:
+    missing: list[str] = []
+    if not os.getenv("TAVILY_API_KEY", "").strip():
+        missing.append("TAVILY_API_KEY")
+    use_or = os.getenv("USE_OPENROUTER", "").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+        "on",
     )
+    if use_or:
+        if not os.getenv("OPENROUTER_API_KEY", "").strip():
+            missing.append("OPENROUTER_API_KEY")
+    else:
+        if not os.getenv("OPENAI_API_KEY", "").strip():
+            missing.append("OPENAI_API_KEY")
+    return missing
+
+
+_issues = _missing_env_vars()
+if _issues:
+    st.error("Missing required environment variables: " + ", ".join(_issues))
+    st.info(
+        "Add them to `.env` in this project folder (see `keys.env.example`), then restart Streamlit."
+    )
+    st.stop()
+
+from langchain_core.messages import AIMessage, HumanMessage
+from langgraph.checkpoint.memory import InMemorySaver
 
 from deep_research_agent.research_agent_full import deep_researcher_builder
 
@@ -39,13 +72,6 @@ from deep_research_agent.research_agent_full import deep_researcher_builder
 def _msg_text(msg: AIMessage) -> str:
     c = msg.content if hasattr(msg, "content") else str(msg)
     return c if isinstance(c, str) else str(c)
-
-
-st.set_page_config(
-    page_title="Deep Research Agent",
-    page_icon="🔍",
-    layout="wide",
-)
 
 st.markdown(
     """
